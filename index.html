@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepPomo深度番茄 - 官方信息与隐私说明</title>
+  <meta name="description" content="DeepPomo深度番茄官方信息、应用介绍以及隐私政策入口，用于应用商店审核和用户查阅。">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f172a;
+      --card: rgba(15,23,42,0.92);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.16);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148,163,184,0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%, #000 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .shell {
+      width: 100%;
+      max-width: 960px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(15,23,42,0.9));
+      box-shadow:
+        0 24px 68px rgba(15,23,42,0.8),
+        0 0 0 1px rgba(15,23,42,0.8);
+      padding: 28px 24px 24px;
+      backdrop-filter: blur(22px);
+    }
+    @media (min-width: 768px) {
+      .shell { padding: 32px 32px 28px; }
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 0, #f97316 0, transparent 55%),
+        radial-gradient(circle at 70% 100%, #fb7185 0, transparent 55%),
+        linear-gradient(135deg, #f97316, #fb7185);
+      position: relative;
+      box-shadow:
+        0 0 0 1px rgba(15,23,42,0.9),
+        0 10px 25px rgba(248,113,113,0.55);
+    }
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      inset: 28%;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.8) 0, transparent 40%);
+      opacity: 0.9;
+    }
+    .brand-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand-cn {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 16px;
+    }
+    .brand-en {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(148,163,184,0.55);
+      color: var(--muted);
+      background: radial-gradient(circle at 0 0, rgba(248,250,252,0.12), transparent 55%);
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: flex-start;
+    }
+    @media (max-width: 768px) {
+      main { grid-template-columns: minmax(0, 1fr); }
+    }
+    .hero {
+      padding-right: 4px;
+    }
+    .title {
+      font-size: clamp(24px, 3.1vw, 30px);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      font-size: 11px;
+      color: var(--muted);
+      background: radial-gradient(circle at 0 0, rgba(148,163,184,0.3), transparent 60%);
+    }
+    .pill strong { color: var(--text); font-weight: 500; }
+    .links-card {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px 14px 12px;
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.12), transparent 55%),
+        linear-gradient(135deg, rgba(15,23,42,0.98), rgba(15,23,42,0.92));
+    }
+    .links-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .links-header-title {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .links-header-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+    .link-item-label {
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .link-item a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .link-item a:hover {
+      text-decoration: underline;
+    }
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .side {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px 14px 12px;
+      background:
+        radial-gradient(circle at top right, rgba(59,130,246,0.16), transparent 55%),
+        linear-gradient(135deg, rgba(15,23,42,0.98), rgba(15,23,42,0.94));
+    }
+    .side-title {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .side-section-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    .side ul {
+      list-style: none;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .side li + li {
+      margin-top: 2px;
+    }
+    footer {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148,163,184,0.4);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top-bar">
+      <div class="logo-area">
+        <div class="logo-mark" aria-hidden="true"></div>
+        <div class="brand-main">
+          <div class="brand-cn">DeepPomo深度番茄</div>
+          <div class="brand-en">DeepPomo · Focus Timer</div>
+        </div>
+      </div>
+      <div class="badge">APP 信息 / 官方说明</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 class="title">官方信息与隐私说明入口</h1>
+        <p class="subtitle">
+          本页面用于展示 DeepPomo深度番茄 的基本信息，并提供隐私政策与隐私权利说明的公开访问链接，便于用户查阅，也可用于应用商店（含华为应用市场）审核。
+        </p>
+
+        <div class="pill-row">
+          <div class="pill"><strong>应用名称：</strong>DeepPomo深度番茄 / DeepPomo - Focus Timer</div>
+          <div class="pill"><strong>开发者：</strong>DeepPomo Team</div>
+          <div class="pill"><strong>联系邮箱：</strong>zeng200103@qq.com</div>
+        </div>
+
+        <div class="links-card">
+          <div class="links-header">
+            <div class="links-header-title">对外提交用链接（示例）</div>
+            <div class="links-header-note">将域名替换为你自己的 Pages 地址</div>
+          </div>
+          <div class="links-list">
+            <div class="link-item">
+              <span class="link-item-label">隐私政策网址：</span>
+              <a href="./privacy-policy.html" target="_blank" rel="noopener">https://yourname.github.io/deep-pomo-web/privacy-policy.html</a>
+            </div>
+            <div class="link-item">
+              <span class="link-item-label">隐私权利网址：</span>
+              <a href="./privacy-rights.html" target="_blank" rel="noopener">https://yourname.github.io/deep-pomo-web/privacy-rights.html</a>
+            </div>
+            <div class="link-item">
+              <span class="link-item-label">官网/应用介绍：</span>
+              <a href="./index.html" target="_blank" rel="noopener">https://yourname.github.io/deep-pomo-web/</a>
+            </div>
+          </div>
+          <p class="hint">
+            部署到 GitHub Pages 或 Gitee Pages 后，只需把上述示例域名中的
+            <strong>yourname</strong> 与仓库名替换为你自己的实际地址即可提交审核。
+          </p>
+        </div>
+      </section>
+
+      <aside class="side">
+        <h2 class="side-title">隐私与数据处理概览（简要）</h2>
+        <div class="side-section">
+          <div class="side-section-title">数据类型</div>
+          <ul>
+            <li>· 个人设置信息（应用配置、语言选择、个性化设置）</li>
+            <li>· 使用数据（专注会话、任务管理数据，本地存储）</li>
+            <li>· 设备信息（机型、系统版本、应用版本等）</li>
+          </ul>
+        </div>
+        <div class="side-section">
+          <div class="side-section-title">处理目的</div>
+          <ul>
+            <li>· 提供和维护应用核心服务</li>
+            <li>· 改进功能与用户体验</li>
+            <li>· 提供必要的技术支持与通知服务</li>
+          </ul>
+        </div>
+        <div class="side-section">
+          <div class="side-section-title">存储与安全</div>
+          <ul>
+            <li>· 数据主要保存在用户本地设备</li>
+            <li>· 云同步仅在用户主动开通时启用，并采用加密</li>
+            <li>· 采用行业标准安全措施保护数据</li>
+          </ul>
+        </div>
+        <div class="side-section">
+          <div class="side-section-title">用户权利</div>
+          <ul>
+            <li>· 访问、更正、删除个人数据</li>
+            <li>· 反对或限制相关数据处理活动</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div>© 2026 DeepPomo Team. All rights reserved.</div>
+      <div>最后更新时间：2026-01-09 · 详细内容请见隐私政策全文。</div>
+    </footer>
+  </div>
+</body>
+</html>
+
